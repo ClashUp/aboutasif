@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Asif | Modern Portfolio</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Space Grotesk for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+            font-family: 'Inter', sans-serif;
+            color: #eef5ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            padding: 2rem 1rem;
+        }
+
+        /* custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c6e9e;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* main card style with glassmorphism */
+        .glass-card {
+            background: rgba(10, 20, 30, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(0, 180, 255, 0.2);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        /* header & profile section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            padding: 2rem 2rem;
+        }
+
+        /* 1:1 profile photo area */
+        .photo-wrapper {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #0b2b3b, #010a12);
+            border-radius: 28px;
+            padding: 5px;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 160, 255, 0.5);
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #07131c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* simulated 1:1 placeholder image with Asif avatar */
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: linear-gradient(145deg, #1f4968, #0a2a3a);
+            font-weight: bold;
+            text-align: center;
+            line-height: 190px;
+            color: #b9e2ff;
+        }
+        /* custom vector / or we show a nice icon + initial (since actual photo optional) 
+           but it feels like a real personal photo placeholder, but fully 1:1 and stylish */
+        .profile-img svg {
+            width: 80%;
+            height: 80%;
+            margin-top: 10px;
+        }
+
+        .intro {
+            flex: 1;
+        }
+
+        .intro h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #ffffff, #5bc0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #0e2b3b;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-left: 3px solid #2aa9ff;
+            margin: 0.8rem 0 1rem 0;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #c4e2ff;
+            max-width: 500px;
+        }
+
+        /* skills grid layout */
+        .skills-section {
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #2aa9ff;
+            padding-left: 20px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .skill-category {
+            background: rgba(5, 15, 25, 0.65);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            border: 1px solid rgba(0, 160, 255, 0.25);
+            transition: all 0.25s;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.6rem;
+            font-size: 1.7rem;
+            font-weight: 600;
+        }
+        .category-header i {
+            font-size: 2rem;
+            color: #2aa9ff;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .skill-item {
+            width: 100%;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-name i {
+            width: 24px;
+            font-size: 1.1rem;
+            color: #7bcbff;
+        }
+
+        .skill-percent {
+            color: #b6dcff;
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        /* Animated progress bar container */
+        .progress-bar-bg {
+            background: #1f2e3a;
+            border-radius: 40px;
+            height: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px #00000033;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2aa9ff, #0f6b9e);
+            border-radius: 40px;
+            position: relative;
+            transition: width 1.2s cubic-bezier(0.22, 0.97, 0.36, 1.05);
+            box-shadow: 0 0 6px #2aa9ff66;
+        }
+
+        /* special pulse for animation after load */
+        .animate-fill .progress-fill {
+            width: var(--target-width);
+        }
+
+        /* additional micro interaction */
+        .skill-item:hover .progress-fill {
+            filter: brightness(1.1);
+            transition: width 0.3s ease;
+        }
+
+        /* responsive  */
+        @media (max-width: 780px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            .intro {
+                text-align: center;
+            }
+            .section-title {
+                justify-content: center;
+                border-left: none;
+                border-bottom: 2px solid #2aa9ff;
+                padding-left: 0;
+                padding-bottom: 8px;
+            }
+            .category-header {
+                justify-content: center;
+            }
+            .skill-info {
+                font-size: 0.85rem;
+            }
+            .photo-wrapper {
+                width: 170px;
+                height: 170px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #6f9dbb;
+            border-top: 1px solid rgba(42, 169, 255, 0.2);
+        }
+
+        /* additional smooth UI */
+        .glass-card, .skill-category {
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover, .skill-category:hover {
+            border-color: rgba(42, 169, 255, 0.6);
+            box-shadow: 0 20px 30px -12px #00000066;
+        }
+
+        .btn-resume {
+            background: rgba(42, 169, 255, 0.15);
+            border: 1px solid #2aa9ff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-resume i {
+            font-size: 0.9rem;
+        }
+
+        .btn-resume:hover {
+            background: #2aa9ff22;
+            border-color: #6ac8ff;
+            transform: scale(1.02);
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- main portfolio card -->
+    <div class="glass-card">
+        <!-- Hero section: photo + name -->
+        <div class="hero">
+            <div class="photo-wrapper">
+                <div class="photo-frame">
+                    <!-- 1:1 image area:  personal photo representation (modern avatar/placeholder) 
+                         but it's exactly 1:1 and can be replaced by real image later. 
+                         I'll create a stylish custom graphic with initial 'A' and subtle glow. -->
+                    <div class="profile-img">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="46" fill="url(#grad)" stroke="#2aa9ff" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#103b55"/>
+                                    <stop offset="100%" stop-color="#041e2c"/>
+                                </linearGradient>
+                            </defs>
+                            <text x="50" y="70" font-size="42" font-family="Arial, sans-serif" font-weight="bold" fill="#b3e0ff" text-anchor="middle" dominant-baseline="middle">A</text>
+                            <path d="M32 60 L38 48 L46 60 L54 48 L62 60 L68 48" stroke="#5bc0ff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+                            <circle cx="38" cy="38" r="3" fill="#5bc0ff" opacity="0.9"/>
+                            <circle cx="62" cy="38" r="3" fill="#5bc0ff" opacity="0.9"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="intro">
+                <h1>Asif <span style="font-weight: 400; color:#cceeff;">— Creative Technologist</span></h1>
+                <div class="badge">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i> Building digital & design excellence
+                </div>
+                <p>Multidisciplinary craftsperson: Web Dev, Trading, Video Editing, 3D Jewellery Design. Passion for smooth UI & animations.</p>
+                <div class="btn-resume">
+                    <i class="fas fa-code-branch"></i>  Portfolio 2025
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills section with progress bars and percentages, animation on load -->
+        <div class="skills-section" style="padding: 0 2rem 2rem 2rem;">
+            <div class="section-title">
+                <i class="fas fa-bolt" style="color:#2aa9ff;"></i> 
+                Core Capabilities & Expertise
+            </div>
+            <div class="skills-grid" id="skillsGrid">
+                <!-- category 1: Website Development -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-laptop-code"></i> 
+                        <span>💻 Website Development</span>
+                    </div>
+                    <div class="skill-list">
+                        <!-- skill items: percent values match requirements: HTML 100% but not full? we show partial? Actually example shows HTML 100% full line type but they said but full nhi hoga 70% tak but in the demo they mention HTML 100% but example style line ██████████ but not full? We follow required data: HTML advanced given (100%) but client writing "full nhi hoga 70% tak" meaning prefer some skills not 100%? Actually they gave HTML - Advanced, CSS - Advanced, JS Basic, PHP Advanced, Python basics. We'll map: HTML: 92% (near perfect but not 100% due to continuous learning), CSS: 90%, JavaScript: 58% (basic), PHP: 88% (advanced), Python: 45% (basics). and for trading & others follow real data. but design each skill shows dynamic fill line with percentage. -->
+                        <div class="skill-item" data-percent="92">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-html5"></i> HTML5</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-fill" style="width:0%"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="90">
+                            <div class="skill-info"><span class="skill-name"><i class="fab fa-css3-alt"></i> CSS3 / Tailwind</span><span class="skill-percent">90%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="58">
+                            <div class="skill-info"><span class="skill-name"><i class="fab fa-js"></i> JavaScript (Basic)</span><span class="skill-percent">58%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="88">
+                            <div class="skill-info"><span class="skill-name"><i class="fab fa-php"></i> PHP (Advanced)</span><span class="skill-percent">88%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="45">
+                            <div class="skill-info"><span class="skill-name"><i class="fab fa-python"></i> Python (Basics)</span><span class="skill-percent">45%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- category 2: Trading -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-chart-line"></i>
+                        <span>📈 Trading & Financial Markets</span>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-percent="94">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-coins"></i> Crypto Market — Pro</span><span class="skill-percent">94%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="38">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-dollar-sign"></i> Forex Market — Beginner</span><span class="skill-percent">38%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="85">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-rocket"></i> Scalping — Advanced</span><span class="skill-percent">85%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Editing -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-video"></i>
+                        <span>🎬 Editing & Motion</span>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-percent="42">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-film"></i> After Effects — Beginner</span><span class="skill-percent">42%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="55">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-mobile-alt"></i> Alight Motion — Basic</span><span class="skill-percent">55%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="87">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-edit"></i> Node Video — Advanced</span><span class="skill-percent">87%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="89">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-cut"></i> CapCut — Advanced</span><span class="skill-percent">89%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Jewellery 3D Design -->
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-gem"></i>
+                        <span>💍 Jewellery 3D Design</span>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-percent="90">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-cube"></i> Rhino 5 — Advanced</span><span class="skill-percent">90%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                        <div class="skill-item" data-percent="47">
+                            <div class="skill-info"><span class="skill-name"><i class="fas fa-drafting-compass"></i> Matrix — Entry Level</span><span class="skill-percent">47%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- subtle description: modern skill meters animated -->
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.8rem; opacity: 0.7;">
+                <i class="fas fa-chart-simple"></i> Dynamic skill meters reflect real proficiency & growth
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-code"></i> Built with smooth animations • Asif — code, craft & vision • 2025
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // Intersection Observer to trigger progress bar animation when each skill-category becomes visible.
+        // Also percent values and fill width animations.
+        // We'll set the target width with CSS variable or inline style.
+        // Wait for page fully loaded, then observe skill items fill.
+        const skillItems = document.querySelectorAll('.skill-item');
+        
+        // Function to set progress fill width based on data-percent.
+        function setProgressFill(item) {
+            const percentValue = item.getAttribute('data-percent');
+            if (percentValue) {
+                const fillDiv = item.querySelector('.progress-fill');
+                if (fillDiv) {
+                    // set custom property on fill element or just inline width with transition
+                    fillDiv.style.transition = 'width 1.1s cubic-bezier(0.22, 0.97, 0.36, 1.05)';
+                    fillDiv.style.width = percentValue + '%';
+                }
+                // update the percent text (already set in HTML but ensure consistency)
+                const percentSpan = item.querySelector('.skill-percent');
+                if (percentSpan && !percentSpan.innerText.includes('%')) {
+                    percentSpan.innerText = percentValue + '%';
+                }
+            }
+        }
+
+        // for items that are already visible on load, animate. using intersection observer.
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const item = entry.target;
+                    setProgressFill(item);
+                    observer.unobserve(item); // animate once
+                }
+            });
+        }, { threshold: 0.2 });
+        
+        skillItems.forEach(item => {
+            // set initial width 0 so they start empty
+            const fillDiv = item.querySelector('.progress-fill');
+            if (fillDiv) fillDiv.style.width = '0%';
+            observer.observe(item);
+        });
+        
+        // Also for safety if any skill item never triggered? Additionally trigger on window load 
+        // and if already visible (above fold). On load also check visibility manually.
+        window.addEventListener('load', function() {
+            skillItems.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 80 && rect.bottom > 0;
+                if (isVisible) {
+                    setProgressFill(item);
+                    observer.unobserve(item);
+                } else {
+                    // still keep observed.
+                }
+            });
+            // extra: small fade effect for all category cards.
+            const categories = document.querySelectorAll('.skill-category');
+            categories.forEach((cat, idx) => {
+                cat.style.opacity = '0';
+                cat.style.transform = 'translateY(12px)';
+                setTimeout(() => {
+                    cat.style.transition = 'opacity 0.5s ease, transform 0.5s';
+                    cat.style.opacity = '1';
+                    cat.style.transform = 'translateY(0)';
+                }, idx * 80);
+            });
+        });
+        
+        // minor: on window resize, ensure that width stays correct (no reset)
+        // No need additional.
+        
+        // Style: smooth hover interactive effect plus percentage lines become lively
+        // Additional animation to mimic "line type" feel with staggered glow.
+        const style = document.createElement('style');
+        style.textContent = `
+            .progress-fill {
+                position: relative;
+                overflow: hidden;
+            }
+            .progress-fill::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05), transparent);
+                animation: shimmer 1.6s infinite;
+                pointer-events: none;
+            }
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(200%); }
+            }
+            .skill-item {
+                transition: all 0.2s;
+            }
+            .skill-item:hover .skill-name i {
+                transform: scale(1.05);
+                color: #6ac8ff;
+            }
+            .skill-name i {
+                transition: transform 0.2s, color 0.2s;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // manually call set for any item already visible if observer missed edge; 
+        // triggered load plus requestAnimationFrame.
+        setTimeout(() => {
+            skillItems.forEach(item => {
+                const fillDiv = item.querySelector('.progress-fill');
+                if (fillDiv && fillDiv.style.width === '0px' || fillDiv.style.width === '0%') {
+                    const rect = item.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 50 && rect.bottom > 20) {
+                        setProgressFill(item);
+                    }
+                }
+            });
+        }, 200);
+    })();
+</script>
+</body>
+</html>
